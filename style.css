@@ -1,0 +1,452 @@
+/* === General Styling === */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: url('img.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* === Main Container for Login/Query === */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+/* === Box Component (Login, Query Form) === */
+.box {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  width: 320px;
+  flex: 0 1 320px;
+  transition: transform 0.3s ease;
+}
+
+.box:hover {
+  transform: scale(1.05);
+}
+
+/* === Headings === */
+h2 {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* === Forms & Inputs === */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="tel"],
+select,
+textarea {
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+  resize: none;
+  width: 100%;   /* ✅ ensures full equal width */
+  box-sizing: border-box;
+}
+
+/* === Checkbox Label === */
+.options {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 13px;
+  color: #eee;
+  cursor: pointer;
+}
+
+.options input[type="checkbox"] {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+/* === Buttons === */
+button {
+  padding: 10px;
+  background-color: purple;
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: rgb(100, 0, 100);
+}
+
+/* === Responsive === */
+@media (max-width: 700px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* === Uppercase Input === */
+.uppercase {
+  text-transform: uppercase;
+}
+
+/* === Welcome Banner === */
+.username-banner {
+  font-size: 28px;
+  font-weight: 900;
+  color: #111111;
+  text-align: center;
+  margin-bottom: 14px;
+  text-shadow:
+    0 0 4px rgba(90, 0, 150, 0.8),
+    0 0 8px rgba(90, 0, 150, 0.6),
+    0 0 12px rgba(90, 0, 150, 0.4),
+    0 0 18px rgba(90, 0, 150, 0.2);
+}
+
+/* === Query Status Styling === */
+.container.faded.query-status-box {
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  max-width: 420px;
+  margin: auto;
+  color: #eee;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.container.faded.query-status-box:hover {
+  transform: translate(-50%, -55%);
+  background-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(90, 0, 150, 0.4);
+}
+
+.query-status-box h2 {
+  margin: 0 0 20px;
+  color: #fff;
+}
+
+/* === User Details in Status Page === */
+.user-details {
+  width: 100%;
+}
+
+.user-details div {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.user-details strong {
+  color: #000 !important;
+  font-weight: 900;
+  font-size: 18px;
+  display: inline-block;
+  min-width: 120px;
+}
+
+.user-details span {
+  color: #3a005f !important;
+  font-weight: 900;
+  font-size: 22px;
+  text-shadow: 0 0 5px rgba(90, 0, 150, 0.6);
+  animation: slideInLR 1.2s ease forwards;
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-50px);
+}
+
+@keyframes slideInLR {
+  0% { opacity: 0; transform: translateX(-50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* === Status Box === */
+.status-box {
+  margin-top: 25px;
+  padding: 20px;
+  background-color: rgba(120, 0, 180, 0.5);
+  border-left: 6px solid #9b59b6;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(155, 89, 182, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  align-self: center;
+}
+
+.status-label-text {
+  font-weight: bold;
+  color: #d8b4fe;
+  font-size: 18px;
+}
+
+.status-label {
+  font-weight: bold;
+  color: #3a005f;
+  font-size: 20px;
+  animation: heartbeat 1.5s infinite;
+  text-shadow: 0 0 6px rgba(216, 180, 254, 0.6);
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.3); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.3); }
+  70% { transform: scale(1); }
+}
+
+/* === Scrollable Query Box === */
+.scroll-query-box {
+  max-height: 100px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+  margin-top: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #3a005f;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: pre-wrap;
+}
+
+/* === Admin Panel === */
+.admin-container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+/* === Admin Table === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: rgba(255,255,255,0.3);
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  color: #000;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #720072;
+  color: white;
+}
+
+textarea {
+  width: 100%;
+  padding: 5px;
+  border-radius: 5px;
+  resize: vertical;
+}
+
+/* Admin Search + Delete All Button */
+.search-bar {
+  text-align: center;
+  margin: 20px;
+}
+
+.search-bar input {
+  padding: 10px;
+  width: 250px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.search-bar button {
+  padding: 10px 15px;
+  background-color: purple;
+  color: white;
+  border: none
+}
+
+.home-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: #ffffffb7;
+  color: #3a005f;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease;
+  z-index: 999;
+}
+
+.home-button:hover {
+  background-color: #ddd;
+}
+
+.home-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 999;
+}
+
+.home-logo {
+  height: 40px;
+  width: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.home-logo:hover {
+  transform: scale(1.05);
+}
+
+.delete-icon-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: red;
+  transition: transform 0.2s ease;
+}
+
+.delete-icon-btn:hover {
+  transform: scale(1.2);
+}
+
+.user-container {
+  width: 500px;
+  margin: 80px auto;
+  background-color: #ffffffc0;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.user-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.user-container input,
+.user-container textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.user-container button {
+  background-color: #3a005f;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+}
+
+/* === Password Wrapper & Eye Button === */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input[type="password"],
+.password-wrapper input[type="text"] {
+  width: 100%;
+  padding-right: 40px; /* space for eye button */
+  box-sizing: border-box;
+}
+
+.password-wrapper .toggle-eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #800080;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.password-wrapper .toggle-eye:hover {
+  color: #a020f0;
+}
+
+/* === WHITE TEXT FOR LINKS === */
+.box p {
+  color: white !important;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.box p a {
+  color: white !important;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.box p a:hover {
+  color: #d8b4fe !important;
+  text-decoration: underline;
+}
+
+/* === FORCE LOGIN LINKS WHITE === */
+.box p {
+  color: white !important;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.box p a {
+  color: white !important;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.box p a:hover {
+  color: #d8b4fe !important; /* light purple hover */
+  text-decoration: underline;
+}
+
+.box p a:visited {
+  color: white !important;
+}
